@@ -1,23 +1,88 @@
-# DALI Unit Converter
+# 🧮 Conversor de Unidades Dali PE - Modern Python GUI
 
-Conversor de unidades de escritorio hecho con Python 3.11+ y CustomTkinter. La aplicación usa una arquitectura orientada a objetos con separación MVC: la lógica de conversión vive fuera de la interfaz, los servicios gestionan persistencia/API y la vista solo renderiza estado y eventos.
+Una aplicación de escritorio moderna para convertir unidades y monedas, construida con **Python 3.11+** y **CustomTkinter**, siguiendo el patrón de diseño **MVC (Modelo-Vista-Controlador)**.
 
-## Características
+Incluye conversión en tiempo real, modo oscuro/claro, historial persistente, búsqueda de unidades, caché local de monedas y una interfaz visual estilo **AI / tech**.
 
-- Tema oscuro por defecto con estética AI/tech.
-- Toggle claro/oscuro desde la barra lateral.
-- Sidebar de categorías y panel derecho de conversión.
-- Conversión en tiempo real mientras escribes.
-- Selectores de unidad origen/destino con búsqueda rápida.
-- Botón de intercambio con microanimación visual.
-- Historial persistente de las últimas 10 conversiones en `data/history.json`.
-- Monedas con base PEN usando API REST y caché local en `data/rates_cache.json`.
-- Fallback de tasas si la API no está disponible.
-- Copia de resultado al portapapeles.
-- Manejo de errores para entradas inválidas, API caída y overflow.
-- Atajos: `Ctrl+L` entrada, `Ctrl+F` búsqueda, `Ctrl+S` swap, `Ctrl+C` copiar, `Esc` limpiar búsqueda.
+## 🎨 Vista Previa (ASCII)
 
-## Estructura
+```text
+ _________________________________________________
+| DALI                         [ Actualizar ] [☀] |
+|_________________________________________________|
+| Categorías        |  $ Monedas                   |
+|                   |  Tasas PEN · API remota      |
+| [ $ Monedas    ]  |______________________________|
+| [ L Longitud   ]  |                              |
+| [ M Peso/Masa  ]  |   Valor origen      Resultado|
+| [ T Temperatura]  |   [ 100.00     ] ⇄ [ 27.00 ] |
+| [ V Velocidad  ]  |   [ PEN        ]   [ USD   ] |
+| [ A Área       ]  |______________________________|
+| [ Vol Volumen  ]  |  Filtrar unidades... [Copiar]|
+|                   |                              |
+| Modo claro        |  Historial reciente           |
+|___________________|  Monedas: 100 PEN → 27 USD   |
+ -------------------------------------------------
+```
+
+## 🚀 Instalación y Uso
+
+### 1. Requisitos
+
+- Python **3.11 o superior** instalado.
+- Entorno virtual recomendado.
+- Conexión a internet opcional para actualizar monedas.
+
+### 2. Pasos para ejecutar
+
+```powershell
+# Navegar a la carpeta del proyecto
+cd C:\xampp\htdocs\conversor-dali
+
+# Crear y activar entorno virtual
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Ejecutar la aplicación
+python main.py
+```
+
+## ⚙️ Características Técnicas
+
+- **CustomTkinter**: interfaz moderna con soporte nativo para Dark y Light mode.
+- **Diseño AI / tech**: paleta oscura con acentos en violeta `#7C3AED` y azul `#00AAFF`.
+- **Arquitectura MVC**: separación clara entre modelos, vista, controlador y servicios.
+- **Conversión en tiempo real**: el resultado se actualiza mientras el usuario escribe.
+- **Soporte de teclado**: atajos para enfocar entrada, buscar, copiar e intercambiar unidades.
+- **Monedas con internet**: consulta tasas desde una API REST gratuita con base en PEN.
+- **Caché local**: si la API falla, usa `data/rates_cache.json` o tasas internas de respaldo.
+- **Historial persistente**: guarda las últimas 10 conversiones en JSON local.
+- **Manejo de errores**: entradas inválidas, API caída, datos corruptos y overflow.
+
+## 🧩 Categorías Soportadas
+
+- **Longitud**: km, m, cm, mm, milla, pie, pulgada, yarda.
+- **Peso/Masa**: kg, g, mg, lb, oz, tonelada.
+- **Temperatura**: Celsius, Fahrenheit, Kelvin.
+- **Monedas**: USD, PEN, EUR, GBP, JPY, BRL, CLP, BOB.
+- **Velocidad**: km/h, m/s, mph, nudos.
+- **Área**: m², km², hectárea, pie², acre.
+- **Volumen**: litro, ml, m³, galón, onza líquida.
+
+## ⌨️ Atajos de Teclado
+
+```text
+Ctrl + L  -> Enfocar campo de entrada
+Ctrl + F  -> Enfocar búsqueda de unidades
+Ctrl + S  -> Intercambiar unidades
+Ctrl + C  -> Copiar resultado
+Esc       -> Limpiar búsqueda
+```
+
+## 🏗️ Estructura
 
 ```text
 conversor-dali/
@@ -34,15 +99,18 @@ conversor-dali/
 │   ├── services/
 │   │   ├── currency_service.py
 │   │   └── history_service.py
+│   ├── utils/
+│   │   └── __init__.py
 │   ├── views/
 │   │   └── app_view.py
 │   └── config.py
 ├── main.py
 ├── README.md
+├── SECURITY.md
 └── requirements.txt
 ```
 
-## Módulos
+## 📦 Módulos
 
 - `main.py`: punto de entrada. Crea la vista, el controlador e inicia el loop de CustomTkinter.
 - `src/config.py`: constantes visuales, rutas, tipografías y paleta de color.
@@ -53,24 +121,15 @@ conversor-dali/
 - `src/controllers/app_controller.py`: orquesta eventos de UI, conversiones, historial y monedas.
 - `src/views/app_view.py`: interfaz CustomTkinter y microinteracciones visuales.
 
-## Instalación
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python main.py
-```
-
 Si tu sistema no tiene JetBrains Mono, CustomTkinter usará una fuente alternativa. Para obtener el look previsto, instala JetBrains Mono antes de ejecutar la app.
 
-## Monedas y caché
+## 🌐 Monedas y Caché
 
 La app consulta `https://open.er-api.com/v6/latest/PEN` para obtener tasas con base en Sol peruano. Si la API falla, intenta leer `data/rates_cache.json`. Si todavía no existe caché, usa un fallback interno para mantener la app funcional sin conexión.
 
 `data/rates_cache.json` y `data/history.json` son archivos locales generados en ejecución. Están excluidos en `.gitignore` y no deben subirse a GitHub.
 
-## Seguridad
+## 🔐 Seguridad
 
 - No hay claves API, tokens ni contraseñas en el repositorio.
 - La API de monedas se consulta por HTTPS contra una URL fija.
@@ -79,7 +138,7 @@ La app consulta `https://open.er-api.com/v6/latest/PEN` para obtener tasas con b
 - La caché y el historial se escriben de forma atómica para reducir corrupción de archivos.
 - Consulta `SECURITY.md` antes de publicar o empaquetar.
 
-## Generar un .exe con PyInstaller
+## 📤 Generar un .exe con PyInstaller
 
 Desde el entorno virtual activo:
 
@@ -99,10 +158,14 @@ Si prefieres un único archivo:
 pyinstaller --noconfirm --clean --onefile --windowed --name DALIUnitConverter --add-data "data;data" --add-data "assets;assets" main.py
 ```
 
-## Decisiones de diseño
+## 🛠️ Decisiones de Diseño
 
 - MVC: el controlador es el mediador para evitar lógica de negocio dentro de la vista.
 - Tasas PEN: la conversión de monedas normaliza todos los importes a PEN y luego convierte a la moneda destino.
 - Caché JSON: se eligió JSON para que el historial y las tasas sean auditables y fáciles de borrar manualmente.
 - Símbolos de categoría: se usan símbolos de texto para evitar assets obligatorios y simplificar PyInstaller.
 - Microanimaciones: CustomTkinter no expone animación CSS, así que se simulan con `after()` y cambios progresivos de color.
+
+## ✅ Estado del Proyecto
+
+Proyecto listo para ejecutar, empaquetar y publicar como aplicación de escritorio.
