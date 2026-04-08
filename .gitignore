@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pyc.*
+.venv/
+build/
+dist/
+*.spec
+data/history.json
+data/rates_cache.json
+
